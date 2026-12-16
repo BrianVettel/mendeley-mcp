@@ -69,6 +69,12 @@ select = ["E", "F", "I", "N", "W", "UP"]
 python_version = "3.10"
 strict = true
 
+# Tests are untyped pytest functions; keep src/ strict, don't demand annotations there.
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+disallow_untyped_calls = false
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
